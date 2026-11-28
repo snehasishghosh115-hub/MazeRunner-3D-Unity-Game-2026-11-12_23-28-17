@@ -1,8 +1,15 @@
+// ============================================================================
+// Project: MAZE RUNNER - THE ESCAPE CHALLENGE
+// Author : Snehasish Ghosh (3rd Semester B.Tech Computer Science & Engineering)
+// Course : College Mini-Project / SWAYAM Assignment
+// Engine : Unity 3D (C#)
+// ============================================================================
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// MAZE RUNNER - GameManager (Singleton)
+/// MAZE RUNNER - GameManager (Singleton Pattern)
 /// 
 /// Academic & Viva Highlights for 3rd-Semester B.Tech CSE:
 /// - Design Pattern: Singleton Pattern (guarantees a single global point of access)
@@ -33,6 +40,16 @@ public class GameManager : MonoBehaviour
     public bool  IsGameOver    { get; private set; }
     public bool  IsWon         { get; private set; }
     public bool  IsPaused      { get; private set; }
+
+    /// <summary>Formatted timer string (MM:SS) for UI displays.</summary>
+    public string FormattedTimeRemaining
+    {
+        get
+        {
+            int s = Mathf.CeilToInt(TimeRemaining);
+            return string.Format("{0:00}:{1:00}", s / 60, s % 60);
+        }
+    }
 
     // ── High Score & Best Stats (PlayerPrefs) ────────────────────
     public int   BestScore     { get; private set; }
